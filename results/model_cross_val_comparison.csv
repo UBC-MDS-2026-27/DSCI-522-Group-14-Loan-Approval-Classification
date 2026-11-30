@@ -1,0 +1,3 @@
+,Accuracy,F1,ROC AUC
+Baseline (most frequent),0.686,0.814,0.5
+Logistic regression,0.809,0.874,0.762
