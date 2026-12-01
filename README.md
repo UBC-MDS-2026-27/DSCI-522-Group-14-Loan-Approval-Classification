@@ -8,7 +8,7 @@ The goal of this data analysis project is to predict home loan approval outcomes
 
 ## Report
 
-The final report can be found [here](https://ubc-mds-2026-27.github.io/DSCI-522-Group-14-Loan-Approval-Classification/analysis/loan_classification_report.html)(HTML).
+The final report can be found [here](https://ubc-mds-2026-27.github.io/DSCI-522-Group-14-Loan-Approval-Classification/)(HTML).
 
 ## Usage
 
@@ -92,7 +92,18 @@ classification model. The original `test.csv` is not used
 for model evaluation because it does not contain the target
 variable, `Loan_Status`.
 
-#### 3.2 Prepare the data and fit the classification model
+#### 3.2 Exploratory data analysis
+
+Generate exploratory summary tables using the raw dataset.
+
+```bash
+docker compose run --rm analysis-env uv run python scripts/eda.py --training-data data/raw/train.csv --table-to results/tables
+```
+
+The exploratory data analysis tables are saved in
+`results/tables/`.
+
+#### 3.3 Prepare the data and fit the classification model
 
 Split the labelled dataset into training and test sets,
 clean the data, and engineer additional features.
@@ -116,18 +127,6 @@ The cross-validation results are saved to
 
 The fitted model is saved to
 `results/models/home_loan_prediction_classifier.pickle`.
-
-#### 3.3 Exploratory data analysis
-
-Generate exploratory summary tables using the processed
-training dataset.
-
-```bash
-docker compose run --rm analysis-env uv run python scripts/eda.py --training-data data/processed/train_p.csv --table-to results/tables
-```
-
-The exploratory data analysis tables are saved in
-`results/tables/`.
 
 #### 3.4 Evaluate the classification model
 
