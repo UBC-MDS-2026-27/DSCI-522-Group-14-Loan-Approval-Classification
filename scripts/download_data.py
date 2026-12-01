@@ -26,7 +26,7 @@ def main(url, write_to):
     os.makedirs(write_to, exist_ok=True)
 
     kaggle_path = url.replace('https://www.kaggle.com/datasets/', '')
-    kagglehub.dataset_download(kaggle_path, output_dir=write_to)
+    kagglehub.dataset_download(kaggle_path, output_dir=write_to, force_download=True)
     shutil.rmtree(f'{write_to}/.complete')
 
 
