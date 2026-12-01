@@ -1,0 +1,14 @@
+column,data_type,non_null_count
+Loan_ID,str,614
+Gender,str,601
+Married,str,611
+Dependents,str,599
+Education,str,614
+Self_Employed,str,582
+ApplicantIncome,int64,614
+CoapplicantIncome,float64,614
+LoanAmount,float64,592
+Loan_Amount_Term,float64,600
+Credit_History,float64,564
+Property_Area,str,614
+Loan_Status,str,614
