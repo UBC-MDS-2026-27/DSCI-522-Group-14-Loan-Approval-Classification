@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 # Preprocessing
-from sklearn.model_selection import train_test_split
+
 from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
@@ -25,40 +25,13 @@ from sklearn.dummy import DummyClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold, cross_validate, cross_val_predict
 
-def prepare(df):
-    """Runs preprocessing on the raw training and test data
-
-    Parameters
-    ----------
-    df : pandas.DataFrame
-        pandas.DataFrame containing the dataset to run preprocessing
-        and feature engineering on.
-
-    Returns
-    -------
-    pandas.DataFrame
-        pandas.DataFrame containing the processed dataset.
-    """    
-    df = df.copy()
-    # dependents 3+ becomes 3 (numeric)
-    df['Dependents'] = df['Dependents'].replace("3+", "3").astype(float)
-
-    # credit history: keep missingness as its own category
-    df["Credit_History"] = (df["Credit_History"]
-                            .map({1.0: "Good", 0.0: "Bad"})
-                            .fillna("Unknown"))
-
-    # engineered features
-    df["TotalIncome"] = df["ApplicantIncome"] + df["CoapplicantIncome"]
-    df["LoanToIncome"] = df["LoanAmount"] / df["TotalIncome"].replace(0, np.nan)
-    return df
 
 @click.command()
 @click.option(
     "--dataset",
     type=click.Path(exists=True, dir_okay=False),
     required=True,
-    help="Path to the dataset (.csv).",
+    help="Path to the processed training data (.csv).",
 )
 @click.option(
     "--model-to",
@@ -68,25 +41,12 @@ def prepare(df):
 )
 def main(dataset, model_to):
 
-    # Read dataset
-    train = pd.read_csv(dataset)
-
-    # Split dataset into train & test
-    train_df, test_df = train_test_split(
-        train, test_size=0.2, stratify=train["Loan_Status"], random_state=123
-    )
-
-    # Clean, preprocess, and run feature engineering on the training and test data
-    train_p = prepare(train_df)
-    test_p = prepare(test_df)
-
-    # Save processed data to data/processed/
-    train_p.to_csv('data/processed/train_p.csv', index=False)
-    test_p.to_csv('data/processed/test_p.csv', index=False)
+    # Read the processed training data
+    train_p = pd.read_csv(dataset)
 
     # Features and Target
     y_train = (train_p["Loan_Status"] == "Y").astype(int)
-    y_test = (test_p["Loan_Status"] == "Y").astype(int)
+
 
     skewed_cols = ["ApplicantIncome", "CoapplicantIncome", "TotalIncome",
                 "LoanAmount", "LoanToIncome"]
@@ -95,7 +55,7 @@ def main(dataset, model_to):
 
     feature_cols = skewed_cols + other_num_cols + cat_cols
     X_train = train_p[feature_cols]
-    X_test = test_p[feature_cols]
+
 
     # Column Transformers (fit on train)
     skewed_pipe = make_pipeline(
