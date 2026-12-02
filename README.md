@@ -103,32 +103,40 @@ docker compose run --rm analysis-env uv run python scripts/eda.py --training-dat
 The exploratory data analysis tables are saved in
 `results/tables/`.
 
-#### 3.3 Prepare the data and fit the classification model
+#### 3.3 Validate, split and clean the data
 
-Split the labelled dataset into training and test sets,
-clean the data, and engineer additional features.
-
-Compare the majority-class baseline and logistic regression
-models using five-fold cross-validation. Fit the final
-logistic regression model on the entire training dataset
-and save the fitted pipeline.
+Check the raw data against the data validation checklist,
+split it into training and test sets, and clean both sets.
+The script stops with an error if the raw data fails any check,
+so problems are caught before the model is fitted. The
+correlation checks run on the training set only, and a high
+correlation between two features gives a warning instead of
+stopping the script.
 
 ```bash
-docker compose run --rm analysis-env uv run python scripts/fit_classifier.py --dataset data/raw/train.csv --model-to results/models
+docker compose run --rm analysis-env uv run python scripts/validate_split_data.py --raw-data data/raw/train.csv --data-to data/processed --seed 123
 ```
 
-The processed datasets are saved as:
+The processed datasets are saved as
+`data/processed/loan_train.csv` and
+`data/processed/loan_test.csv`.
 
-- `data/processed/train_p.csv`
-- `data/processed/test_p.csv`
+#### 3.4 Fit the classification model
+
+Compare the majority-class baseline and logistic regression
+models using five-fold cross-validation on the training data.
+Fit the final logistic regression model on the entire training
+dataset and save the fitted pipeline.
+
+```bash
+docker compose run --rm analysis-env uv run python scripts/fit_classifier.py --dataset data/processed/loan_train.csv --model-to results/models
+```
 
 The cross-validation results are saved to
-`results/model_cross_val_comparison.csv`.
+`results/model_cross_val_comparison.csv`, and the fitted model
+is saved to `results/models/home_loan_prediction_classifier.pickle`.
 
-The fitted model is saved to
-`results/models/home_loan_prediction_classifier.pickle`.
-
-#### 3.4 Evaluate the classification model
+#### 3.5 Evaluate the classification model
 
 Load the fitted logistic regression model and evaluate its
 performance on the test dataset. Generate the test scores,
@@ -136,7 +144,7 @@ ROC curves, confusion matrix, and logistic regression
 coefficient plot.
 
 ```bash
-docker compose run --rm analysis-env uv run python scripts/evaluate_classifier.py --training-data data/processed/train_p.csv --test-data data/processed/test_p.csv --model-from results/models/home_loan_prediction_classifier.pickle --figure-to results/figures --table-to results/tables --seed 123
+docker compose run --rm analysis-env uv run python scripts/evaluate_classifier.py --training-data data/processed/loan_train.csv --test-data data/processed/loan_test.csv --model-from results/models/home_loan_prediction_classifier.pickle --figure-to results/figures --table-to results/tables --seed 123
 ```
 
 The evaluation tables and figures are saved in
@@ -210,3 +218,4 @@ This project and its documentation were developed following the instructions and
 - UBC Master of Data Science. (n.d.). *DSCI 522 project template: Breast cancer predictor* (Version 2.0.0) [Computer software]. GitHub. [https://github.com/UBC-MDS/DSCI_522_project-template-breast-cancer-predictor/tree/2.0.0](https://github.com/UBC-MDS/DSCI_522_project-template-breast-cancer-predictor/tree/2.0.0)
 - University of British Columbia, Master of Data Science Program. (n.d.). Milestone 1. DSCI 522: Data Science Workflows (Students). [https://ubc-mds.github.io/DSCI_522_dsci-workflows_students/assignments/milestone1.html](https://ubc-mds.github.io/DSCI_522_dsci-workflows_students/assignments/milestone1.html)
 - University of British Columbia, Master of Data Science Program. (n.d.). Milestone 3. DSCI 522: Data Science Workflows (Students). [https://ubc-mds.github.io/DSCI_522_dsci-workflows_students/assignments/milestone3.html](https://ubc-mds.github.io/DSCI_522_dsci-workflows_students/assignments/milestone3.html)
+- University of British Columbia, Master of Data Science Program. (n.d.). Data validation: Python (Pandera). *Reproducible and Trustworthy Workflows for Data Science*. [https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-python-pandera.html](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-python-pandera.html)
