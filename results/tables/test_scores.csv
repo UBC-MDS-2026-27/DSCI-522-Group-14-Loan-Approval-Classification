@@ -1,0 +1,2 @@
+Model,Accuracy,F1,ROC AUC
+Logistic regression (test set),0.789,0.867,0.711
