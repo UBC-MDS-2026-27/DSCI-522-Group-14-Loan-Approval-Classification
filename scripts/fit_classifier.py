@@ -108,6 +108,7 @@ def main(dataset, model_to, table_to):
                                     "test_roc_auc": "ROC AUC"}))
 
     # Save cross-validation results to a CSV
+    os.makedirs(table_to, exist_ok=True)
     pd.DataFrame(cv_results).T.round(3).to_csv(f"{table_to}/model_cross_val_comparison.csv")
 
     # Fit the final model
