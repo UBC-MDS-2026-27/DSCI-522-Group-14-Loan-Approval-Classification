@@ -173,7 +173,7 @@ docker compose run --rm analysis-env uv run quarto render analysis/loan_classifi
 To generate a PDF report:
 
 ```bash
-docker compose run --rm analysis-env uv run quarto render analysis/loan_classification_report.qmd --to pdf
+docker compose run --rm analysis-env uv run quarto render analysis/loan_classification_report.qmd --to typst
 ```
 
 The report reads and displays the tables and figures
