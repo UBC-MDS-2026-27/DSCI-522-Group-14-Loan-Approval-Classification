@@ -129,7 +129,7 @@ Fit the final logistic regression model on the entire training
 dataset and save the fitted pipeline.
 
 ```bash
-docker compose run --rm analysis-env uv run python scripts/fit_classifier.py --dataset data/processed/loan_train.csv --model-to results/models
+docker compose run --rm analysis-env uv run python scripts/fit_classifier.py --dataset data/processed/loan_train.csv --model-to results/models --table-to results/tables
 ```
 
 The cross-validation results are saved to

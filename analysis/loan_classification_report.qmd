@@ -79,7 +79,7 @@ We used logistic regression to predict whether a loan application is approved. W
 #| label: tbl-cv-scores
 #| tbl-cap: "Mean accuracy, F1 score and ROC AUC across the 5 cross-validation folds for the baseline and logistic regression models."
 #| echo: false
-model_cross_val_scores = pd.read_csv('../results/model_cross_val_comparison.csv', index_col=0)
+model_cross_val_scores = pd.read_csv('../results/tables/model_cross_val_comparison.csv', index_col=0)
 model_cross_val_scores
 ```
 
