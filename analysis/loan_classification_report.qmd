@@ -71,7 +71,7 @@ We also made a few row-wise changes to the data. The `Dependents` value `3+` was
 
 ## Model
 
-We used logistic regression to predict whether a loan application is approved. We picked it because it's simple and the coefficients are easy to explain and is widely used for credit scoring and bank lending prediction (Atodaria & Pentar, 2024; Zhang, 2024). That matters in lending, where a bank needs to be able to explain why someone was rejected. As a baseline, we used a dummy classifier that always predicts the most common class (approved). We compared both models with stratified 5-fold cross-validation (CV) on the training set, using accuracy, F1 and ROC AUC. Then we fit the logistic regression on the full training set and scored it once on the test set. The analysis was done in Python (Van Rossum and Drake 2009) using requests (Reitz 2011), zipfile (Van Rossum and Drake 2009), NumPy (Harris et al. 2020), pandas (McKinney 2010), Matplotlib (Hunter 2007) and scikit-learn (Pedregosa et al. 2011).
+We used logistic regression to predict whether a loan application is approved. We picked it because it's simple and the coefficients are easy to explain and is widely used for credit scoring and bank lending prediction (Atodaria & Pentar, 2024; Zhang, 2024). That matters in lending, where a bank needs to be able to explain why someone was rejected. As a baseline, we used a dummy classifier that always predicts the most common class (approved). We compared both models with stratified 5-fold cross-validation (CV) on the training set, using accuracy, F1 and ROC AUC. Then we fit the logistic regression on the full training set and scored it once on the test set. The analysis was done in Python (Van Rossum and Drake 2009) using NumPy (Harris et al. 2020), pandas (McKinney 2010), Matplotlib (Hunter 2007) and scikit-learn (Pedregosa et al. 2011).
 
 # Results
 
@@ -127,10 +127,25 @@ Atodaria, Zankhana & Pentar, Shubhangi. (2024). Credit Risk Analysis Using Logis
 BDC. (2025, March 7). What is customer segmentation?. Business Development Bank of Canada (BDC). [https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/templates-business-guides/glossary/segmentation](https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/templates-business-guides/glossary/segmentation)  
 :::
 ::: {.hanging-indent}
+Harris, C.R., Millman, K.J., van der Walt, S.J. et al. Array programming with NumPy. Nature 585, 357–362 (2020). [https://doi.org/10.1038/s41586-020-2649-2](https://doi.org/10.1038/s41586-020-2649-2).
+:::
+::: {.hanging-indent}
+J. D. Hunter, "Matplotlib: A 2D Graphics Environment," in Computing in Science & Engineering, vol. 9, no. 3, pp. 90-95, May-June 2007, [https://doi.org/10.1109/MCSE.2007.55](https://doi.org/10.1109/MCSE.2007.55).
+:::
+::: {.hanging-indent}
 Krishnaraj Palaniselvaraj. (2023). *Finance loan approval prediction data* [Data set]. Kaggle. [https://www.kaggle.com/datasets/krishnaraj30/finance-loan-approval-prediction-data/data](https://www.kaggle.com/datasets/krishnaraj30/finance-loan-approval-prediction-data/data)
 :::
 ::: {.hanging-indent}
+McKinney, Wes. 2010. “Data Structures for Statistical Computing in Python.” In Proceedings of the 9th Python in Science Conference, edited by Stéfan van der Walt and Jarrod Millman. [https://doi.org/10.25080/Majora-92bf1922-00a](https://doi.org/10.25080/Majora-92bf1922-00a). 
+:::
+::: {.hanging-indent}
+Pedregosa, Fabian, Gaël Varoquaux, Alexandre Gramfort, et al. 2011. “Scikit-Learn: Machine Learning in Python.” Journal of Machine Learning Research 12: 2825–30.
+:::
+::: {.hanging-indent}
 Udbhav, M., Kumar, R., Kumar, N., Kumar, R., Vijarania, Dr. M., & Gupta, S. (2022). Prediction of Home Loan Status Eligibility Using Machine Learning. [https://doi.org/10.2139/ssrn.4121038](https://doi.org/10.2139/ssrn.4121038) 
+:::
+::: {.hanging-indent}
+Van Rossum, Guido, and Fred L. Drake. 2009. Python 3 Reference Manual. CreateSpace. 
 :::
 ::: {.hanging-indent}
 Zhang, Zehao. (2024). An Application of Logistic Regression in Bank Lending Prediction: A Machine Learning Perspective. Highlights in Business, Economics and Management. 45. 342-347. 10.54097/20qcm204. 
