@@ -2282,7 +2282,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </header>
 
 
-<div id="1fdac73a" class="cell" data-execution_count="1">
+<div id="4f4963ae" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># data handling</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -2301,15 +2301,15 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <h1>Methods</h1>
 <section id="data" class="level2">
 <h2 class="anchored" data-anchor-id="data">Data</h2>
-<p>The data set used in this project is the “Finance Loan Approval Prediction Data” set, uploaded to Kaggle by user krishnaraj30 and described as home loan approval prediction data. It can be found <a href="https://www.kaggle.com/datasets/krishnaraj30/finance-loan-approval-prediction-data">here</a>. The data is sourced from Kaggle, uploaded by Analytics Vidhya and titled “Loan Prediction” practice problem. It’s based on Dream Housing Finance, a company that offers home loans in urban, semiurban and rural areas and checks each customer’s eligibility after they apply. Each row in the data set represents one loan application, including whether the loan was approved (<code>Loan_Status</code>: Y or N) and several applicant and loan characteristics: demographics (gender, marital status, number of dependents, education, self-employment), finances (applicant and co-applicant income, loan amount in thousands, loan term in months), whether the applicant’s credit history meets the lender’s guidelines (<code>Credit_History</code>), and the property area (urban, semiurban or rural). Approval decisions were made by the lender.</p>
-<p>The dataset contains two files, <code>train.csv</code> (614 applications, 13 columns) and <code>test.csv</code> (367 applications). <code>test.csv</code> was the competition submission file, and its <code>Loan_Status</code> labels were withheld for scoring, so it cannot be used to evaluate a model. We therefore use only <code>train.csv</code> and split it into our own training (80%) and test (20%) sets, stratified by <code>Loan_Status</code>. <code>test.csv</code> is loaded but not used in this analysis.</p>
+<p>The data set used in this project is the “Finance Loan Approval Prediction Data” set, uploaded to Kaggle by user krishnaraj30 and described as home loan approval prediction data. It can be found <a href="https://www.kaggle.com/datasets/krishnaraj30/finance-loan-approval-prediction-data">here</a>. The data is sourced from Kaggle, uploaded by Analytics Vidhya and titled “Loan Prediction” practice problem. It is based on Dream Housing Finance, a company that offers home loans in urban, semiurban and rural areas and checks each customer’s eligibility after they apply. Each row in the data set represents one loan application, including whether the loan was approved (<code>Loan_Status</code>: Y or N) and several applicant and loan characteristics: demographics (gender, marital status, number of dependents, education, self-employment), finances (applicant and co-applicant income, loan amount in thousands, loan term in months), whether the applicant’s credit history meets the lender’s guidelines (<code>Credit_History</code>), and the property area (urban, semiurban or rural). Approval decisions were made by the lender.</p>
+<p>The dataset contains two files, <code>train.csv</code> (614 applications, 13 columns) and <code>test.csv</code> (367 applications). <code>test.csv</code> was the competition submission file, and its <code>Loan_Status</code> labels were withheld for scoring, so it cannot be used to evaluate a model. We therefore use only <code>train.csv</code> and split it into our own training (80%) and test (20%) sets, stratified by <code>Loan_Status</code>. <code>test.csv</code> is loaded but not used in this analysis. To ensure that our model does not unfairly discriminate against applicants, the gender and marital status features were dropped from the feature set before training.</p>
 </section>
 </section>
 <section id="analysis" class="level1">
 <h1>Analysis</h1>
 <section id="exploratory-data-analysis-eda" class="level2">
 <h2 class="anchored" data-anchor-id="exploratory-data-analysis-eda">Exploratory Data Analysis (EDA)</h2>
-<div id="b190307b" class="cell" data-execution_count="2">
+<div id="f6e7f26a" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>info_stats <span class="op">=</span> pd.read_csv(<span class="st">&#39;../results/tables/info_statistics.csv&#39;</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>info_stats</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
@@ -2410,7 +2410,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </div>
 </div>
 </div>
-<div id="4570d0da" class="cell" data-execution_count="3">
+<div id="4177d818" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>summary_stats <span class="op">=</span> pd.read_csv(<span class="st">&#39;../results/tables/summary_statistics.csv&#39;</span>, index_col<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>summary_stats</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
@@ -2499,7 +2499,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </div>
 </div>
 </div>
-<div id="334f3469" class="cell" data-execution_count="4">
+<div id="de27d42e" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sample_observations <span class="op">=</span> pd.read_csv(<span class="st">&#39;../results/tables/sample_observations.csv&#39;</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>sample_observations</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
@@ -2612,7 +2612,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </div>
 </div>
 </div>
-<div id="67a97192" class="cell" data-execution_count="5">
+<div id="7c62b3fe" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>missing_values <span class="op">=</span> pd.read_csv(<span class="st">&#39;../results/tables/missing_values.csv&#39;</span>, index_col<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>missing_values</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
@@ -2695,7 +2695,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </section>
 <section id="model" class="level2">
 <h2 class="anchored" data-anchor-id="model">Model</h2>
-<p>We used logistic regression to predict whether a loan application is approved. We picked it because it’s simple and the coefficients are easy to explain and is widely used for credit scoring and bank lending prediction (Atodaria &amp; Pentar, 2024; Zhang, 2024). That matters in lending, where a bank needs to be able to explain why someone was rejected. As a baseline, we used a dummy classifier that always predicts the most common class (approved). We compared both models with stratified 5-fold cross-validation (CV) on the training set, using accuracy, F1 and ROC AUC. Then we fit the logistic regression on the full training set and scored it once on the test set. The analysis was done in Python (Van Rossum and Drake 2009) using requests (Reitz 2011), zipfile (Van Rossum and Drake 2009), NumPy (Harris et al. 2020), pandas (McKinney 2010), Matplotlib (Hunter 2007) and scikit-learn (Pedregosa et al. 2011).</p>
+<p>We used logistic regression to predict whether a loan application is approved. We picked it because it is simple and the coefficients are easy to explain and is widely used for credit scoring and bank lending prediction (Atodaria &amp; Pentar, 2024; Zhang, 2024). That matters in lending, where a bank needs to be able to explain why someone was rejected. As a baseline, we used a dummy classifier that always predicts the most common class (approved). We compared both models with stratified 5-fold cross-validation (CV) on the training set, using accuracy, F1 and ROC AUC. Then we fit the logistic regression on the full training set and scored it once on the test set. The analysis was done in Python (Van Rossum and Drake 2009) using NumPy (Harris et al. 2020), pandas (McKinney 2010), Matplotlib (Hunter 2007) and scikit-learn (Pedregosa et al. 2011).</p>
 </section>
 </section>
 <section id="results" class="level1">
@@ -2742,7 +2742,7 @@ Table 1: Mean accuracy, F1 score and ROC AUC across the 5 cross-validation fold
 </figure>
 </div>
 </div>
-<p>The baseline gets 0.686 accuracy and 0.814 F1 just by approving everyone, but its ROC AUC is 0.5, so it can’t tell approvals and rejections apart at all (<a href="#tbl-cv-scores" class="quarto-xref">Table 1</a>). Logistic regression improves accuracy to 0.809 and F1 to 0.874. The F1 gain is modest because the baseline’s F1 is already inflated by predicting “approved” every time. The biggest improvement is in ROC AUC, which goes from 0.5 to 0.762.</p>
+<p>The baseline gets 0.686 accuracy and 0.814 F1 just by approving everyone, but its ROC AUC is 0.5, so it cannot tell approvals and rejections apart at all (<a href="#tbl-cv-scores" class="quarto-xref">Table 1</a>). Logistic regression improves accuracy to 0.809 and F1 to 0.874. The F1 gain is modest because the baseline’s F1 is already inflated by predicting “approved” every time. The biggest improvement is in ROC AUC, which goes from 0.5 to 0.762.</p>
 <div class="cell" data-execution_count="7">
 <div id="tbl-test-scores" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="7">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -2785,7 +2785,7 @@ Table 2: Accuracy, F1 score and ROC AUC of the final logistic regression model 
 </figure>
 </div>
 </div>
-<p>On the test set, the model gets 0.789 accuracy, 0.867 F1 and 0.711 ROC AUC (<a href="#tbl-test-scores" class="quarto-xref">Table 2</a>). These are a bit lower than the CV scores, but close enough that the model doesn’t look overfit. <a href="#fig-roc" class="quarto-xref">Figure 1</a> shows two ROC curves, one from CV and one from the test set. The test curve is more jagged because it’s based on only 123 applicants (38 rejections), so each applicant moves the curve by a bigger step. For the same reason, the test AUC is less precise than the CV AUC.</p>
+<p>On the test set, the model gets 0.789 accuracy, 0.867 F1 and 0.711 ROC AUC (<a href="#tbl-test-scores" class="quarto-xref">Table 2</a>). These are a bit lower than the CV scores, but close enough that the model does not look overfit. <a href="#fig-roc" class="quarto-xref">Figure 1</a> shows two ROC curves, one from CV and one from the test set. The test curve is more jagged because it’s based on only 123 applicants (38 rejections), so each applicant moves the curve by a bigger step. For the same reason, the test AUC is less precise than the CV AUC.</p>
 <div id="fig-roc" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-roc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2796,7 +2796,7 @@ Figure 1: “ROC curves for the logistic regression model from 5-fold cross-val
 </figcaption>
 </figure>
 </div>
-<p>The confusion matrix (<a href="#fig-confusion" class="quarto-xref">Figure 2</a>) shows the model’s main weakness. It approved all 85 applicants who were actually approved, but it only caught 12 of the 38 rejections. The other 26 were approved when they should have been rejected. So the model leans heavily towards approval, and recall for rejections is only 0.32. For a lender, these two mistakes don’t cost the same. Rejecting a good applicant means losing a customer. Approving a bad applicant can mean a loan that doesn’t get paid back, which is usually much more expensive. Almost all of our model’s mistakes are the expensive kind, so it shouldn’t be making lending decisions on its own.</p>
+<p>The confusion matrix (<a href="#fig-confusion" class="quarto-xref">Figure 2</a>) shows the model’s main weakness. It approved all 85 applicants who were actually approved, but it only caught 12 of the 38 rejections. The other 26 were approved when they should have been rejected. So the model leans heavily towards approval, and recall for rejections is only 0.32. For a lender, these two mistakes do not cost the same. Rejecting a good applicant means losing a customer. Approving a bad applicant can mean a loan that does not get paid back, which is usually much more expensive. Almost all of our model’s mistakes are the expensive kind, so it should not be making lending decisions on its own.</p>
 <div id="fig-confusion" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-confusion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2807,7 +2807,7 @@ Figure 2: “Confusion matrix for the logistic regression model on the test set
 </figcaption>
 </figure>
 </div>
-<p>To see which features drive approval, we looked at the logistic regression coefficients (<a href="#fig-coefs" class="quarto-xref">Figure 3</a>). Each bar shows how much a feature pushes the model towards approval (right) or rejection (left), in log-odds. Credit history is by far the main driver. Bad credit has the largest effect and pushes strongly towards rejection, while good and unknown credit both push towards approval. This backs up keeping <code>Unknown</code> as its own category. Semiurban property area and being a graduate also push towards approval, and a higher loan-to-income ratio pushes towards rejection, which makes sense. The income features should be read carefully, though. They’re strongly related to each other (total income is just applicant + co-applicant income), so their effects get split between them. For example, the negative coefficient on total income doesn’t mean higher income lowers your chance of approval.</p>
+<p>To see which features drive approval, we looked at the logistic regression coefficients (<a href="#fig-coefs" class="quarto-xref">Figure 3</a>). Each bar shows how much a feature pushes the model towards approval (right) or rejection (left), in log-odds. Credit history is by far the main driver. Bad credit has the largest effect and pushes strongly towards rejection, while good and unknown credit both push towards approval. This backs up keeping <code>Unknown</code> as its own category. Semiurban property area and being a graduate also push towards approval, and a higher loan-to-income ratio pushes towards rejection, which makes sense. The income features should be read carefully, though. They are strongly related to each other (total income is just applicant + co-applicant income), so their effects get split between them. For example, the negative coefficient on total income does not mean higher income lowers your chance of approval.</p>
 <div id="fig-coefs" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-coefs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2821,8 +2821,9 @@ Figure 3: “Coefficients of the final logistic regression model. Positive valu
 </section>
 <section id="discussion" class="level1">
 <h1>Discussion</h1>
-<p>Based on the results of the data analysis, the trained model beats the baseline, but because it approves too many applicants who should be rejected, it isn’t ready for real lending use. There are a few things we could try next. We could raise the decision threshold above the default 0.5, or set <code>class_weight=&quot;balanced&quot;</code>, so the model rejects more often. This would cut down risky approvals, at the cost of turning away some good applicants. We could also tune the regularization strength <code>C</code>, which we left at its default. Finally, we could try models like random forest or gradient boosting, which can pick up interactions between features that logistic regression misses (Udbhav et al., 2022).</p>
-<p>There are also some limitations to keep in mind. The data set is small with 614 applications, and we don’t know much about where it comes from, such as which lender, which country or which years. Lending rules and applicants vary a lot between lenders and over time, so the model may not work as well on other data. Our test results come from a single 80/20 split with only 123 applicants with 38 rejections, so they’re uncertain, and a different split could give somewhat different numbers. Lastly, even though we dropped gender and marital status, other features like income or property area could still be correlated with them. Anyone using a model like this would need to check that it treats different groups fairly.</p>
+<p>Looking at the logistic regression coefficients (<a href="#fig-coefs" class="quarto-xref">Figure 3</a>), credit history has the biggest influence on loan approval predictions. Applicants with poor credit history are more likely to be rejected, while those with good credit history are more likely to be approved. Other factors, such as having a graduate education or living in a semiurban area, also increase the likelihood of approval, while a higher loan-to-income ratio decreases it. However, the income-related coefficients are harder to interpret because some of the income features are strongly related to each other. Overall, these findings suggest that credit history is the most important predictor in our model, although these relationships do not necessarily mean that the features directly cause loan approval or rejection.</p>
+<p>Based on the results of the data analysis, the trained model beats the baseline, but because it approves too many applicants who should be rejected, it is not ready for real lending use. There are a few things we could try next. We could raise the decision threshold above the default 0.5, or set <code>class_weight=&quot;balanced&quot;</code>, so the model rejects more often. This would cut down risky approvals, at the cost of turning away some good applicants. We could also tune the regularization strength <code>C</code>, which we left at its default. Finally, we could try models like random forest or gradient boosting, which can pick up interactions between features that logistic regression misses (Udbhav et al., 2022).</p>
+<p>There are also some limitations to keep in mind. The data set is small with 614 applications, and we do not know much about where it comes from, such as which lender, which country or which years. Lending rules and applicants vary a lot between lenders and over time, so the model may not work as well on other data. Our test results come from a single 80/20 split with only 123 applicants with 38 rejections, so they are uncertain, and a different split could give somewhat different numbers. Lastly, even though we dropped gender and marital status, other features like income or property area could still be correlated with them. Anyone using a model like this would need to check that it treats different groups fairly.</p>
 <p>With more training data and additional research time, further studies could delve deeper into the data and look into customer segmentation, which involves splitting customers into groups based on similar traits (Business Development Bank of Canada, 2025), to determine which segments have the highest approval ratings. Another potential path for future research could be to gather larger, more detailed datasets with additional features such as interest rate, current assets, and current debt to determine whether they can further improve the model’s performance.</p>
 <section id="ai-disclaimer" class="level2">
 <h2 class="anchored" data-anchor-id="ai-disclaimer">AI DISCLAIMER</h2>
@@ -2838,10 +2839,25 @@ Figure 3: “Coefficients of the final logistic regression model. Positive valu
 <p>BDC. (2025, March 7). What is customer segmentation?. Business Development Bank of Canada (BDC). <a href="https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/templates-business-guides/glossary/segmentation">https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/templates-business-guides/glossary/segmentation</a></p>
 </div>
 <div class="hanging-indent">
+<p>Harris, C.R., Millman, K.J., van der Walt, S.J. et al. Array programming with NumPy. Nature 585, 357–362 (2020). <a href="https://doi.org/10.1038/s41586-020-2649-2">https://doi.org/10.1038/s41586-020-2649-2</a>.</p>
+</div>
+<div class="hanging-indent">
+<p>J. D. Hunter, “Matplotlib: A 2D Graphics Environment,” in Computing in Science &amp; Engineering, vol. 9, no. 3, pp. 90-95, May-June 2007, <a href="https://doi.org/10.1109/MCSE.2007.55">https://doi.org/10.1109/MCSE.2007.55</a>.</p>
+</div>
+<div class="hanging-indent">
 <p>Krishnaraj30. (2023). <em>Finance loan approval prediction data</em> [Data set]. Kaggle. <a href="https://www.kaggle.com/datasets/krishnaraj30/finance-loan-approval-prediction-data/data">https://www.kaggle.com/datasets/krishnaraj30/finance-loan-approval-prediction-data/data</a></p>
 </div>
 <div class="hanging-indent">
+<p>McKinney, Wes. 2010. “Data Structures for Statistical Computing in Python.” In Proceedings of the 9th Python in Science Conference, edited by Stéfan van der Walt and Jarrod Millman. <a href="https://doi.org/10.25080/Majora-92bf1922-00a">https://doi.org/10.25080/Majora-92bf1922-00a</a>.</p>
+</div>
+<div class="hanging-indent">
+<p>Pedregosa, Fabian, Gaël Varoquaux, Alexandre Gramfort, et al. 2011. “Scikit-Learn: Machine Learning in Python.” Journal of Machine Learning Research 12: 2825–30.</p>
+</div>
+<div class="hanging-indent">
 <p>Udbhav, M., Kumar, R., Kumar, N., Kumar, R., Vijarania, Dr. M., &amp; Gupta, S. (2022). Prediction of Home Loan Status Eligibility Using Machine Learning. <a href="https://doi.org/10.2139/ssrn.4121038">https://doi.org/10.2139/ssrn.4121038</a></p>
+</div>
+<div class="hanging-indent">
+<p>Van Rossum, Guido, and Fred L. Drake. 2009. Python 3 Reference Manual. CreateSpace.</p>
 </div>
 <div class="hanging-indent">
 <p>Zhang, Zehao. (2024). An Application of Logistic Regression in Bank Lending Prediction: A Machine Learning Perspective. Highlights in Business, Economics and Management. 45. 342-347. 10.54097/20qcm204.</p>
