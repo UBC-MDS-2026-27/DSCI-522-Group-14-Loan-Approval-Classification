@@ -98,6 +98,18 @@ docker compose run --rm analysis-env make clean
 Then `make all` runs every step again.
 `make clean` keeps the published report in `docs/`, which the next `make all` replaces.
 
+### 5. Run the tests
+
+The functions in `src/` that the scripts use are tested with `pytest`.
+To run the tests in the container, from the root of this repository, run:
+
+``` bash
+docker compose run --rm analysis-env uv run python -m pytest
+```
+
+Each test file in `tests/` tests one function.
+
+
 ## Contributing
 Want to change the analysis, add a package, or update the published report?
 See [`CONTRIBUTING.md`](CONTRIBUTING.md).
