@@ -61,7 +61,7 @@ results/tables/test_scores.csv results/figures/coefficients.png results/figures/
 # 6. Render the report to HTML and PDF (the formats in _quarto.yml).
 # It depends on everything it reads: its source, its references, the Quarto
 # settings, the figures and tables, and the data (for the sample sizes).
-analysis/loan_classification_report.html : analysis/loan_classification_report.qmd \
+analysis/loan_classification_report.html analysis/loan_classification_report.pdf : analysis/loan_classification_report.qmd \
     _quarto.yml \
     results/tables/test_scores.csv \
 	results/figures/coefficients.png \

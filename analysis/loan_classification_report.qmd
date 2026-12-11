@@ -8,9 +8,6 @@ author:
   - name: "Joyce Lin"
     affiliation: "Master of Data Science, University of British Columbia"
 date: "2026/11/21"
-format: 
-    html:
-        embed-resources: true
 jupyter: python3
 ---
 
