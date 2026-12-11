@@ -1,0 +1,26 @@
+# Changelog
+
+
+The TAs mark your fixes from this file, so a fix that isn’t listed there doesn’t count.
+
+
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [v3.0] - 2026-12-14
+
+### Fixes
+
+-   **TA, Milestone 1:** Abstract/Summary should disccuss the importance of findings 
+    Added project importance and clarification that causation cannot be drawn from the conclusions. (Issue [#77](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-14-Loan-Approval-Classification/issues/77)) 
+-   **TA, Milestone 1:** Introduction should disccuss the importance of findings, clarify the question, cite claims, clarify that target variable can only be "associated" with selected features.
+    Changed introductory paragraph to remove un-cited claim. Added a different citation, expounded on the importance of this study, explicitly elaborated on the question, and clarified how the target variable may be associated with some training features.  (Issue [#78](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-14-Loan-Approval-Classification/issues/78)) 
+-   **TA, Milestone 1:** Update username to full name and remove file name from Data and README.
+    Found dataset creator's full name and updated in citation, and Data portion of the Analysis. Changed "train.csv" to train dataset. (Issue [#80](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-14-Loan-Approval-Classification/issues/80)) 
+-   **Peer review (reviewer: @NiroshanB, @vaibhavshharma):** Authors have no affiliations in YAML header.
+    Added affiliations underneath authors' names in the YAML header in report(NiroshanB Issue [#10](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/10#issuecomment-7509367571), vaibhavshharma Issue [#10](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/10#issuecomment-7540513024), Issue [#79](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-14-Loan-Approval-Classification/issues/79))
+
