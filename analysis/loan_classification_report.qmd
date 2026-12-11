@@ -36,6 +36,10 @@ The data set used in this project is the "Finance Loan Approval Prediction Data"
 
 The dataset contains two files, `train.csv` (614 applications, 13 columns) and `test.csv` (367 applications). `test.csv` was the competition submission file, and its `Loan_Status` labels were withheld for scoring, so it cannot be used to evaluate a model. We therefore use only `train.csv` and split it into our own training (80%) and test (20%) sets, stratified by `Loan_Status`. `test.csv` is loaded but not used in this analysis.
 
+We did not use Gender or Married as predictors in our model. Using these characteristics to decide who gets a loan would be unfair, and is against legal acts in many places. For example, in the United States the Equal Credit Opportunity Act prohibits lenders from discriminating against credit applicants based on race, color, religion, national origin, sex, marital status or age, and for home loans it works alongside the Fair Housing Act (U.S. Department of Justice, n.d.). Since our model is meant to support a lending decision, we left both features out so that its predictions don't depend directly on them. However, removing these columns doesn't fully remove their influence, since other features like co-applicant income may still be related to marital status. We come back to this in the Discussion.
+
+That description of the law matches what the US Department of Justice says. The Equal Credit Opportunity Act [ECOA], 15 U.S.C. 1691 et seq. prohibits creditors from discriminating against credit applicants on the basis of race, color, religion, national origin, sex, marital status, age, and for home loans the DOJ notes it may file suit under both the Fair Housing Act and ECOA.
+
 # Analysis
 ## Exploratory Data Analysis (EDA)
 ```{python}
@@ -124,6 +128,9 @@ BDC. (2025, March 7). What is customer segmentation?. Business Development Bank 
 :::
 ::: {.hanging-indent}
 Krishnaraj30. (2023). *Finance loan approval prediction data* [Data set]. Kaggle. [https://www.kaggle.com/datasets/krishnaraj30/finance-loan-approval-prediction-data/data](https://www.kaggle.com/datasets/krishnaraj30/finance-loan-approval-prediction-data/data)
+:::
+::: {.hanging-indent}
+U.S. Department of Justice. (n.d.). *The Equal Credit Opportunity Act*. Civil Rights Division. [https://www.justice.gov/crt/equal-credit-opportunity-act-3](https://www.justice.gov/crt/equal-credit-opportunity-act-3)
 :::
 ::: {.hanging-indent}
 Udbhav, M., Kumar, R., Kumar, N., Kumar, R., Vijarania, Dr. M., & Gupta, S. (2022). Prediction of Home Loan Status Eligibility Using Machine Learning. [https://doi.org/10.2139/ssrn.4121038](https://doi.org/10.2139/ssrn.4121038) 
