@@ -39,7 +39,13 @@ from sklearn.model_selection import StratifiedKFold, cross_validate, cross_val_p
     required=True,
     help="Folder to save the fitted model in (created if it doesn't exist).",
 )
-def main(dataset, model_to):
+@click.option(
+    "--table-to",
+    type=click.Path(file_okay=False),
+    required=True,
+    help="Folder to save the cross validation table in.",
+)
+def main(dataset, model_to, table_to):
 
     # Read the processed training data
     train_p = pd.read_csv(dataset)
@@ -102,7 +108,8 @@ def main(dataset, model_to):
                                     "test_roc_auc": "ROC AUC"}))
 
     # Save cross-validation results to a CSV
-    pd.DataFrame(cv_results).T.round(3).to_csv("results/model_cross_val_comparison.csv")
+    os.makedirs(table_to, exist_ok=True)
+    pd.DataFrame(cv_results).T.round(3).to_csv(f"{table_to}/model_cross_val_comparison.csv")
 
     # Fit the final model
     model.fit(X_train, y_train)

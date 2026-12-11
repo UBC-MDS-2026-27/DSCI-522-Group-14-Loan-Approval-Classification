@@ -129,7 +129,7 @@ Fit the final logistic regression model on the entire training
 dataset and save the fitted pipeline.
 
 ```bash
-docker compose run --rm analysis-env uv run python scripts/fit_classifier.py --dataset data/processed/loan_train.csv --model-to results/models
+docker compose run --rm analysis-env uv run python scripts/fit_classifier.py --dataset data/processed/loan_train.csv --model-to results/models --table-to results/tables
 ```
 
 The cross-validation results are saved to
@@ -173,7 +173,7 @@ docker compose run --rm analysis-env uv run quarto render analysis/loan_classifi
 To generate a PDF report:
 
 ```bash
-docker compose run --rm analysis-env uv run quarto render analysis/loan_classification_report.qmd --to pdf
+docker compose run --rm analysis-env uv run quarto render analysis/loan_classification_report.qmd --to typst
 ```
 
 The report reads and displays the tables and figures
