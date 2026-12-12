@@ -31,3 +31,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A `Makefile` that runs the whole analysis, renders the report and publishes it with `make all`,
     and deletes what it made with `make clean`.
+- New function in `src/cross_validate_models.py` with corresponding pytest tests in `tests/test_cross_validate_models.py`

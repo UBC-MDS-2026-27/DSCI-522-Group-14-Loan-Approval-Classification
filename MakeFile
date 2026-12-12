@@ -25,14 +25,14 @@ data/raw/train.csv : scripts/download_data.py
 
 # 2. Exploratory data analysis
 # One command makes all four files, so all are targets.
-results/tables/info_statistics.csv results/tables/summary_statistics.csv results/tables/missing_values.csv results/tables/sample_observations.csv : data/raw/train.csv
+results/tables/info_statistics.csv results/tables/summary_statistics.csv results/tables/missing_values.csv results/tables/sample_observations.csv : scripts/eda.py data/raw/train.csv
 	uv run python scripts/eda.py \
 		--training-data data/raw/train.csv \
 		--table-to results/tables
 
 # 3. Validate the raw data, and split it into a training set and a test set.
 # One command makes both files, so both are targets.
-data/processed/loan_train.csv data/processed/loan_test.csv : data/raw/train.csv
+data/processed/loan_train.csv data/processed/loan_test.csv : scripts/validate_split_data.py data/raw/train.csv
 	uv run python scripts/validate_split_data.py \
 		--raw-data data/raw/train.csv \
 		--data-to data/processed \
@@ -40,14 +40,15 @@ data/processed/loan_train.csv data/processed/loan_test.csv : data/raw/train.csv
 
 # 4. Fit the classifier on the training data. Saves the
 # fitted model and a table of the cross-validation results.
-results/models/home_loan_prediction_classifier.pickle results/tables/model_cross_val_comparison.csv : data/processed/loan_train.csv
+results/models/home_loan_prediction_classifier.pickle results/tables/model_cross_val_comparison.csv : scripts/fit_classifier.py data/processed/loan_train.csv src/cross_validate_models.py
 	uv run python scripts/fit_classifier.py \
 		--dataset data/processed/loan_train.csv \
 		--model-to results/models \
 		--table-to results/tables
 
 # 5. Evaluate the fitted model on the test data.
-results/tables/test_scores.csv results/figures/coefficients.png results/figures/confusion_matrix.png results/figures/roc_curve.png : data/processed/loan_train.csv \
+results/tables/test_scores.csv results/figures/coefficients.png results/figures/confusion_matrix.png results/figures/roc_curve.png : scripts/evaluate_classifier.py \
+	data/processed/loan_train.csv \
 	data/processed/loan_test.csv \
 	results/models/home_loan_prediction_classifier.pickle
 	uv run python scripts/evaluate_classifier.py \
