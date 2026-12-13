@@ -5,10 +5,14 @@ summary tables.
 """
 
 import os
-
+import sys
 import click
 import pandas as pd
 
+
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
+
+from src.summarize_column_info import summarize_column_info
 
 @click.command()
 @click.option(
@@ -33,10 +37,7 @@ def main(training_data, table_to):
     os.makedirs(table_to, exist_ok=True)
 
     # Info statistics
-    info_statistics = pd.DataFrame({
-        "data_type": train.dtypes,
-        "non_null_count": train.count()
-    })
+    info_statistics = summarize_column_info(train)
 
     info_statistics.to_csv(
         os.path.join(table_to, "info_statistics.csv"),
