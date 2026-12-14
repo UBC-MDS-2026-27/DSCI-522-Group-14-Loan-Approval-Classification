@@ -9,10 +9,10 @@ import sys
 import click
 import pandas as pd
 
-
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
 from src.summarize_column_info import summarize_column_info
+
 
 @click.command()
 @click.option(
@@ -40,26 +40,19 @@ def main(training_data, table_to):
     info_statistics = summarize_column_info(train)
 
     info_statistics.to_csv(
-        os.path.join(table_to, "info_statistics.csv"),
-        index_label="column"
+        os.path.join(table_to, "info_statistics.csv"), index_label="column"
     )
 
     # Summary statistics
-    train.describe().to_csv(
-        os.path.join(table_to, "summary_statistics.csv")
-    )
+    train.describe().to_csv(os.path.join(table_to, "summary_statistics.csv"))
 
     # Missing values
     train.isna().sum().to_csv(
-        os.path.join(table_to, "missing_values.csv"),
-        header=["missing_count"]
+        os.path.join(table_to, "missing_values.csv"), header=["missing_count"]
     )
 
     # First five observations
-    train.head().to_csv(
-        os.path.join(table_to, "sample_observations.csv"),
-        index=False
-    )
+    train.head().to_csv(os.path.join(table_to, "sample_observations.csv"), index=False)
 
 
 if __name__ == "__main__":

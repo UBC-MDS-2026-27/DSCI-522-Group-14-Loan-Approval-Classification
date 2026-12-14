@@ -16,12 +16,12 @@ def test_expected_output_columns():
 
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=123)
     expected_columns = {"Accuracy", "F1", "ROC AUC"}
-    results = cross_validate_models(X, y, [('dummy1', DummyClassifier()), ('dummy2', DummyClassifier())], cv)
-
-    assert all(
-        set(result.index) == expected_columns
-        for result in results.values()
+    results = cross_validate_models(
+        X, y, [("dummy1", DummyClassifier()), ("dummy2", DummyClassifier())], cv
     )
+
+    assert all(set(result.index) == expected_columns for result in results.values())
+
 
 def test_expected_output_length():
     """Validates that cross_validate_models() returns the expected number of results"""
@@ -31,10 +31,11 @@ def test_expected_output_length():
     y = pd.Series(y_arr, name="target")
 
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=123)
-    models = [('dummy1', DummyClassifier()), ('dummy2', DummyClassifier())]
+    models = [("dummy1", DummyClassifier()), ("dummy2", DummyClassifier())]
     results = cross_validate_models(X, y, models, cv)
 
     assert len(results) == len(models)
+
 
 # Edge Case
 def test_single_model_input():
@@ -45,9 +46,10 @@ def test_single_model_input():
     y = pd.Series(y_arr, name="target")
 
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=123)
-    result = cross_validate_models(X, y, [('dummy', DummyClassifier())], cv)
+    result = cross_validate_models(X, y, [("dummy", DummyClassifier())], cv)
 
     assert len(result) == 1
+
 
 # Error Cases
 def test_invalid_input():
@@ -61,28 +63,56 @@ def test_invalid_input():
 
     # X_train input checks
     with pytest.raises(ValueError):
-        cross_validate_models(X.iloc[:-2], y, [('dummy1', DummyClassifier()), ('dummy2', DummyClassifier())], cv)
+        cross_validate_models(
+            X.iloc[:-2],
+            y,
+            [("dummy1", DummyClassifier()), ("dummy2", DummyClassifier())],
+            cv,
+        )
 
     with pytest.raises(TypeError):
-        cross_validate_models(X.to_dict(), y, [('dummy1', DummyClassifier()), ('dummy2', DummyClassifier())], cv)
+        cross_validate_models(
+            X.to_dict(),
+            y,
+            [("dummy1", DummyClassifier()), ("dummy2", DummyClassifier())],
+            cv,
+        )
 
     # y_train input checks
     with pytest.raises(ValueError):
-        cross_validate_models(X, y.iloc[:-2], [('dummy1', DummyClassifier()), ('dummy2', DummyClassifier())], cv)
+        cross_validate_models(
+            X,
+            y.iloc[:-2],
+            [("dummy1", DummyClassifier()), ("dummy2", DummyClassifier())],
+            cv,
+        )
 
     with pytest.raises(TypeError):
-        cross_validate_models(X, y.to_dict(), [('dummy1', DummyClassifier()), ('dummy2', DummyClassifier())], cv)
+        cross_validate_models(
+            X,
+            y.to_dict(),
+            [("dummy1", DummyClassifier()), ("dummy2", DummyClassifier())],
+            cv,
+        )
 
     # models input checks
     with pytest.raises(ValueError):
-        cross_validate_models(X, y, [('dummy1', DummyClassifier()), ('', DummyClassifier())], cv)
+        cross_validate_models(
+            X, y, [("dummy1", DummyClassifier()), ("", DummyClassifier())], cv
+        )
 
     with pytest.raises(TypeError):
-        cross_validate_models(X, y, [('dummy1', DummyClassifier()), (None, DummyClassifier())], cv)
+        cross_validate_models(
+            X, y, [("dummy1", DummyClassifier()), (None, DummyClassifier())], cv
+        )
 
     with pytest.raises(TypeError):
-        cross_validate_models(X, y, [('dummy1', DummyClassifier()), ('dummy2', 4233644)], cv)
+        cross_validate_models(
+            X, y, [("dummy1", DummyClassifier()), ("dummy2", 4233644)], cv
+        )
 
     # CV input checks
     with pytest.raises(TypeError):
-        cross_validate_models(X, y, [('dummy1', DummyClassifier()), ('dummy2', DummyClassifier())], -8)
+        cross_validate_models(
+            X, y, [("dummy1", DummyClassifier()), ("dummy2", DummyClassifier())], -8
+        )

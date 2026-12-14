@@ -125,9 +125,7 @@ def main(training_data, test_data, model_from, figure_to, table_to, seed):
             "F1": f1_score(y_test, test_pred),
             "ROC AUC": roc_auc_score(y_test, test_prob),
         }
-    ).round(3).to_frame(
-        "Logistic regression (test set)"
-    ).T.to_csv(
+    ).round(3).to_frame("Logistic regression (test set)").T.to_csv(
         os.path.join(table_to, "test_scores.csv"),
         index_label="Model",
     )
@@ -186,9 +184,7 @@ def main(training_data, test_data, model_from, figure_to, table_to, seed):
     plt.close()
 
     # Logistic regression coefficients
-    feature_names = model.named_steps[
-        "preprocess"
-    ].get_feature_names_out()
+    feature_names = model.named_steps["preprocess"].get_feature_names_out()
 
     coefs = pd.Series(
         model.named_steps["clf"].coef_[0],
@@ -196,11 +192,9 @@ def main(training_data, test_data, model_from, figure_to, table_to, seed):
     ).sort_values()
 
     # Make feature names nicer for plotting
-    coefs.index = (
-        coefs.index
-        .str.replace(r"^(skewed|num|cat)__", "", regex=True)
-        .str.replace("_", " ")
-    )
+    coefs.index = coefs.index.str.replace(
+        r"^(skewed|num|cat)__", "", regex=True
+    ).str.replace("_", " ")
 
     coefs.plot.barh(figsize=(6, 5))
     plt.title("Logistic regression coefficients")
