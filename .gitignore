@@ -3,3 +3,13 @@
 /.quarto/
 **/*.quarto_ipynb
 **__pycache__
+**.ipynb_checkpoints
+
+# made by `make all` (deleted by `make clean`), so not committed;
+# docs/ is committed, because GitHub Pages serves the report from it
+data/raw/
+data/processed/
+results/
+analysis/*.html
+analysis/*.pdf
+analysis/*_files/
