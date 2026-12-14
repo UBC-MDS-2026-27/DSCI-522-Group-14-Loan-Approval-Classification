@@ -11,6 +11,7 @@ are worth reviewing but are not necessarily wrong.
 """
 
 import os
+import sys
 from pathlib import Path
 
 import click
@@ -18,6 +19,9 @@ import numpy as np
 import pandas as pd
 import pandera.pandas as pa
 from sklearn.model_selection import train_test_split
+
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
+from src.engineer_features import engineer_features
 
 # Numeric features used for the correlation checks (items 10 - 11).
 NUMERIC_FEATURES = [
@@ -171,20 +175,6 @@ train_schema = pa.DataFrameSchema(
 )
 
 
-def prepare(df):
-    """Clean the data and add the engineered features."""
-    df = df.copy()
-    # dependents 3+ becomes 3 (numeric)
-    df["Dependents"] = df["Dependents"].replace("3+", "3").astype(float)
-    # credit history: keep missingness as its own category
-    df["Credit_History"] = (
-        df["Credit_History"].map({1.0: "Good", 0.0: "Bad"}).fillna("Unknown")
-    )
-    # engineered features
-    df["TotalIncome"] = df["ApplicantIncome"] + df["CoapplicantIncome"]
-    df["LoanToIncome"] = df["LoanAmount"] / df["TotalIncome"].replace(0, np.nan)
-    return df
-
 
 @click.command()
 @click.option(
@@ -221,8 +211,12 @@ def main(raw_data, data_to, seed):
     train_schema.validate(train_df, lazy=True)
 
     os.makedirs(data_to, exist_ok=True)
-    prepare(train_df).to_csv(os.path.join(data_to, "loan_train.csv"), index=False)
-    prepare(test_df).to_csv(os.path.join(data_to, "loan_test.csv"), index=False)
+    engineer_features(train_df).to_csv(
+        os.path.join(data_to, "loan_train.csv"), index=False
+    )
+    engineer_features(test_df).to_csv(
+        os.path.join(data_to, "loan_test.csv"), index=False
+    )
 
 
 if __name__ == "__main__":
