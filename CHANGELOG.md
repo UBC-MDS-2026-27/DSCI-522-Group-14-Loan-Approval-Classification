@@ -26,6 +26,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Peer review (reviewer: @vaibhavshharma):** In `scripts/fit_classifier.py`, the script does not create the `results/` directory before writing `model_cross_val_comparison.csv`. Added sanity check directory creation before writing `model_cross_val_comparison.csv` and moved `model_cross_val_comparison.csv` to the correct folder. ([Pull Request #82](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-14-Loan-Approval-Classification/pull/82))
 - **Peer review (reviewer: @vaibhavshharma):** In `scripts/fit_classifier.py`, the script does not control the output path of `model_cross_val_comparison.csv`. Added a CLI option to specify output path. ([Pull Request #82](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-14-Loan-Approval-Classification/pull/82))
 - **Peer review (reviewer: @MilanBert):** PDF generation fails due to LaTeX not being installed. Updated `README.md`'s PDF generation to use typst instead of pdf. ([Pull Request #82](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-14-Loan-Approval-Classification/pull/82))
+- **TA, Milestone 1:** Dropping gender and marital status was not explained in the Methods. Added a paragraph to the Data section explaining why `Gender` and `Married` were not used as predictors, with a citation to the Equal Credit Opportunity Act. ([Issue #87](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-14-Loan-Approval-Classification/issues/87))
+- **TA, Milestone 1:** Narration of methods and method choices was not clear enough. Added a paragraph to the Model section describing the preprocessing steps for each type of feature. ([Issue #90](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-14-Loan-Approval-Classification/issues/90))
+- **TA, Milestone 1:** Narration of methods and method choices was not clear enough. Explained why we used logistic regression instead of linear regression and added the model settings and CV setup to the Model section. ([Issue #93](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-14-Loan-Approval-Classification/issues/93))
+- **Peer review (reviewer: @Stevenm19):** No unit tests for the `prepare()` function. Moved `prepare()` into `src/engineer_features.py` and added tests in `tests/test_engineer_features.py`. (Stevenm19 [Issue #10](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/10#issuecomment-7498877288), [Pull Request #99](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-14-Loan-Approval-Classification/pull/99))
+- **Peer review (reviewer: @vaibhavshharma):** The Atodaria and Pentar (2024) reference did not have a journal or DOI. Replaced this citation in the Model section with James et al. (2021) and Zhang (2024). (vaibhavshharma [Issue #10](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/10#issuecomment-7540513024), [Issue #93](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-14-Loan-Approval-Classification/issues/93))
 
 
 ### Added
@@ -38,6 +43,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - Added unit tests for `summarize_column_info()`.
     - Added table and figure captions, cross-references, and bibliographic citations to the report.
     - Added a table of contents to the PDF report.
+    - New function in `src/engineer_features.py` with corresponding pytest tests in `tests/test_engineer_features.py`
+- Renamed `MakeFile` to `Makefile` so `make all` works in the container ([Pull Request #101](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-14-Loan-Approval-Classification/pull/101))
     
 
 ### Changed
