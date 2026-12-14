@@ -2,12 +2,11 @@
 title: "Predicting Home Loan Approvals Given An Applicant Financial And Application Details"
 author:
   - name: "Reina Cheng"
-    affiliation: "Master of Data Science, University of British Columbia"
+    affiliation: "UBC Master of Data Science"
   - name: "Edmund Yong"
-    affiliation: "Master of Data Science, University of British Columbia"
+    affiliation: "UBC Master of Data Science"
   - name: "Joyce Lin"
-    affiliation: "Master of Data Science, University of British Columbia"
-editor: source
+    affiliation: "UBC Master of Data Science"
 bibliography: references.bib
 execute:
   echo: false
@@ -22,7 +21,13 @@ import pandas as pd
 loan_data = pd.read_csv('../data/raw/train.csv')
 n_applications = loan_data.shape[0]
 n_columns = loan_data.shape[1]
-n_missing_credit = int(loan_data['Credit_History'].isna().sum())
+
+original_test = pd.read_csv("../data/raw/test.csv")
+n_test_applications = original_test.shape[0]
+
+missing_values = pd.read_csv("../results/tables/missing_values.csv", index_col=0)
+
+n_missing_credit = int(missing_values.loc["Credit_History", "missing_count"])
 
 test_scores = pd.read_csv('../results/tables/test_scores.csv', index_col=0)
 
@@ -78,7 +83,7 @@ We trained a logistic regression model to compare its performance against a base
 
 The data set used in this project is the "Finance Loan Approval Prediction Data" set, uploaded to Kaggle by user Krishnaraj Palaniselvaraj and described as home loan approval prediction data. It can be found at [https://www.kaggle.com/datasets/krishnaraj30/finance-loan-approval-prediction-data](https://www.kaggle.com/datasets/krishnaraj30/finance-loan-approval-prediction-data). The data is sourced from Kaggle, uploaded by Analytics Vidhya and titled "Loan Prediction" practice problem [@loan_dataset]. It is based on Dream Housing Finance, a company that offers home loans in urban, semiurban and rural areas and checks each customer's eligibility after they apply. Each row in the data set represents one loan application, including whether the loan was approved (`Loan_Status`: Y or N) and several applicant and loan characteristics: demographics (gender, marital status, number of dependents, education, self-employment), finances (applicant and co-applicant income, loan amount in thousands, loan term in months), whether the applicant's credit history meets the lender's guidelines (`Credit_History`), and the property area (urban, semiurban or rural). Approval decisions were made by the lender.
 
-The dataset contains two files, `train.csv` (`{python} n_applications` applications, `{python} n_columns` columns) and `test.csv` (367 applications). `test.csv` was the competition submission file, and its `Loan_Status` labels were withheld for scoring, so it cannot be used to evaluate a model. We therefore use only `train.csv` and split it into our own training (80%) and test (20%) sets, stratified by `Loan_Status`. `test.csv` is loaded but not used in this analysis.
+The dataset contains two files, `train.csv` (`{python} n_applications` applications, `{python} n_columns` columns) and `test.csv` (`{python} n_test_applications` applications). `test.csv` was the competition submission file, and its `Loan_Status` labels were withheld for scoring, so it cannot be used to evaluate a model. We therefore use only `train.csv` and split it into our own training (80%) and test (20%) sets, stratified by `Loan_Status`. `test.csv` is loaded but not used in this analysis.
 
 # Analysis
 ## Exploratory Data Analysis (EDA)
@@ -166,3 +171,8 @@ With more training data and additional research time, further studies could delv
 
 ## AI DISCLAIMER
 This document has been proofread using ChatGPT where it provided suggestions for improving clarity and wording.
+
+# References
+
+::: {#refs}
+:::

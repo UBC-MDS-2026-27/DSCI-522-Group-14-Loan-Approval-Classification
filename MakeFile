@@ -18,7 +18,7 @@ all : publish
 
 # 1. Download the Finance Loan Approval Prediction dataset from Kaggle
 # and extract it in data/raw/. We only use train.csv from it.
-data/raw/train.csv : scripts/download_data.py
+data/raw/train.csv data/raw/test.csv &: scripts/download_data.py
 	uv run python scripts/download_data.py \
 		--url https://www.kaggle.com/datasets/krishnaraj30/finance-loan-approval-prediction-data \
 		--write-to data/raw
@@ -76,6 +76,7 @@ analysis/loan_classification_report.html analysis/loan_classification_report.pdf
 	results/tables/sample_observations.csv \
 	results/tables/model_cross_val_comparison.csv \
     data/raw/train.csv \
+	data/raw/test.csv \
 	data/processed/loan_train.csv \
 	data/processed/loan_test.csv
 	uv run quarto render analysis/loan_classification_report.qmd
