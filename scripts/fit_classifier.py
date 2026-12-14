@@ -5,6 +5,7 @@ the fitted model with a table of the cross-validation results.
 """
 
 import os
+import sys
 import pickle
 import click
 
@@ -23,7 +24,10 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler, FunctionTransfo
 # Models & Cross-Validation
 from sklearn.dummy import DummyClassifier
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import StratifiedKFold, cross_validate, cross_val_predict
+from sklearn.model_selection import StratifiedKFold
+
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
+from src.cross_validate_models import cross_validate_models
 
 
 @click.command()
@@ -39,7 +43,13 @@ from sklearn.model_selection import StratifiedKFold, cross_validate, cross_val_p
     required=True,
     help="Folder to save the fitted model in (created if it doesn't exist).",
 )
-def main(dataset, model_to):
+@click.option(
+    "--table-to",
+    type=click.Path(file_okay=False),
+    required=True,
+    help="Folder to save the cross validation table in.",
+)
+def main(dataset, model_to, table_to):
 
     # Read the processed training data
     train_p = pd.read_csv(dataset)
@@ -91,18 +101,18 @@ def main(dataset, model_to):
         ("clf", LogisticRegression(max_iter=1000)),
     ])
 
-    cv_results = {}
-    for name, pipe in [("Baseline (most frequent)", dummy), ("Logistic regression", model)]:
-        scores = cross_validate(pipe, X_train, y_train, cv=cv,
-                                scoring=["accuracy", "f1", "roc_auc"])
-        cv_results[name] = (pd.DataFrame(scores)[["test_accuracy", "test_f1", "test_roc_auc"]]
-                            .mean()
-                            .rename({"test_accuracy": "Accuracy",
-                                    "test_f1": "F1",
-                                    "test_roc_auc": "ROC AUC"}))
+    try:
+        cv_results = cross_validate_models(
+            X_train, y_train,
+            [("Baseline (most frequent)", dummy), ("Logistic regression", model)],
+            cv
+        )
+    except Exception as e:
+        raise Exception(str(e))
 
     # Save cross-validation results to a CSV
-    pd.DataFrame(cv_results).T.round(3).to_csv("results/model_cross_val_comparison.csv")
+    os.makedirs(table_to, exist_ok=True)
+    pd.DataFrame(cv_results).T.round(3).to_csv(f"{table_to}/model_cross_val_comparison.csv")
 
     # Fit the final model
     model.fit(X_train, y_train)
