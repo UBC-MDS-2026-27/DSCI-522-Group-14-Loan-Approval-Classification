@@ -31,8 +31,9 @@ results/tables/info_statistics.csv results/tables/summary_statistics.csv results
 		--table-to results/tables
 
 # 3. Validate the raw data, and split it into a training set and a test set.
-# One command makes both files, so both are targets.
-data/processed/loan_train.csv data/processed/loan_test.csv : scripts/validate_split_data.py data/raw/train.csv
+# One command makes both files, so both are targets. It also cleans the data
+# and adds the engineered features with src/engineer_features.py.
+data/processed/loan_train.csv data/processed/loan_test.csv : scripts/validate_split_data.py data/raw/train.csv src/engineer_features.py
 	uv run python scripts/validate_split_data.py \
 		--raw-data data/raw/train.csv \
 		--data-to data/processed \
