@@ -112,7 +112,6 @@ sample_observations
 #| label: tbl-eda-missing-values
 #| tbl-cap: "Total missing values from each column."
 #| echo: false
-missing_values = pd.read_csv('../results/tables/missing_values.csv', index_col=0)
 missing_values
 ```
 
