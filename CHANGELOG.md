@@ -44,7 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - Added table and figure captions, cross-references, and bibliographic citations to the report.
     - Added a table of contents to the PDF report.
     - New function in `src/engineer_features.py` with corresponding pytest tests in `tests/test_engineer_features.py`
-- Renamed `MakeFile` to `Makefile` so `make all` works in the container ([Pull Request #101](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-14-Loan-Approval-Classification/pull/101))
+
     
 
 ### Changed
