@@ -27,8 +27,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Peer review (reviewer: @vaibhavshharma):** In `scripts/fit_classifier.py`, the script does not control the output path of `model_cross_val_comparison.csv`. Added a CLI option to specify output path. ([Pull Request #82](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-14-Loan-Approval-Classification/pull/82))
 - **Peer review (reviewer: @MilanBert):** PDF generation fails due to LaTeX not being installed. Updated `README.md`'s PDF generation to use typst instead of pdf. ([Pull Request #82](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-14-Loan-Approval-Classification/pull/82))
 
+
 ### Added
 
 - A `Makefile` that runs the whole analysis, renders the report and publishes it with `make all`,
     and deletes what it made with `make clean`.
 - New function in `src/cross_validate_models.py` with corresponding pytest tests in `tests/test_cross_validate_models.py`
+- **Milestone 4 task:** [Pull Request #98](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-14-Loan-Approval-Classification/pull/98)
+    - Added a reusable `summarize_column_info()` function to summarize column data types and missing values.
+    - Added unit tests for `summarize_column_info()`.
+    - Added table and figure captions, cross-references, and bibliographic citations to the report.
+    - Added a table of contents to the PDF report.
+    
+
+### Changed
+- **Milestone 4 task:** [Pull Request #98](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-14-Loan-Approval-Classification/pull/98)
+    - Refactored the EDA script to use the reusable summary function.
+    - Updated Makefile dependencies.
+    - Replaced hard-coded values with dynamically generated counts.
+    - Updated author affiliations.
+    - Improved HTML and PDF report formatting.
+    

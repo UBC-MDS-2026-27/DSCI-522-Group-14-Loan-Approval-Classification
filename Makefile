@@ -18,7 +18,7 @@ all : publish
 
 # 1. Download the Finance Loan Approval Prediction dataset from Kaggle
 # and extract it in data/raw/. We only use train.csv from it.
-data/raw/train.csv : scripts/download_data.py
+data/raw/train.csv data/raw/test.csv &: scripts/download_data.py
 	uv run python scripts/download_data.py \
 		--url https://www.kaggle.com/datasets/krishnaraj30/finance-loan-approval-prediction-data \
 		--write-to data/raw
@@ -31,8 +31,9 @@ results/tables/info_statistics.csv results/tables/summary_statistics.csv results
 		--table-to results/tables
 
 # 3. Validate the raw data, and split it into a training set and a test set.
-# One command makes both files, so both are targets.
-data/processed/loan_train.csv data/processed/loan_test.csv : scripts/validate_split_data.py data/raw/train.csv
+# One command makes both files, so both are targets. It also cleans the data
+# and adds the engineered features with src/engineer_features.py.
+data/processed/loan_train.csv data/processed/loan_test.csv : scripts/validate_split_data.py data/raw/train.csv src/engineer_features.py
 	uv run python scripts/validate_split_data.py \
 		--raw-data data/raw/train.csv \
 		--data-to data/processed \
@@ -47,7 +48,7 @@ results/models/home_loan_prediction_classifier.pickle results/tables/model_cross
 		--table-to results/tables
 
 # 5. Evaluate the fitted model on the test data.
-results/tables/test_scores.csv results/figures/coefficients.png results/figures/confusion_matrix.png results/figures/roc_curve.png : scripts/evaluate_classifier.py \
+results/tables/test_scores.csv results/tables/confusion_matrix.csv results/figures/coefficients.png results/figures/confusion_matrix.png results/figures/roc_curve.png : scripts/evaluate_classifier.py \
 	data/processed/loan_train.csv \
 	data/processed/loan_test.csv \
 	results/models/home_loan_prediction_classifier.pickle
@@ -63,8 +64,10 @@ results/tables/test_scores.csv results/figures/coefficients.png results/figures/
 # It depends on everything it reads: its source, its references, the Quarto
 # settings, the figures and tables, and the data (for the sample sizes).
 analysis/loan_classification_report.html analysis/loan_classification_report.pdf : analysis/loan_classification_report.qmd \
-    _quarto.yml \
+    analysis/references.bib \
+	_quarto.yml \
     results/tables/test_scores.csv \
+    results/tables/confusion_matrix.csv \
 	results/figures/coefficients.png \
 	results/figures/confusion_matrix.png \
 	results/figures/roc_curve.png \
@@ -73,6 +76,8 @@ analysis/loan_classification_report.html analysis/loan_classification_report.pdf
 	results/tables/missing_values.csv \
 	results/tables/sample_observations.csv \
 	results/tables/model_cross_val_comparison.csv \
+    data/raw/train.csv \
+	data/raw/test.csv \
 	data/processed/loan_train.csv \
 	data/processed/loan_test.csv
 	uv run quarto render analysis/loan_classification_report.qmd

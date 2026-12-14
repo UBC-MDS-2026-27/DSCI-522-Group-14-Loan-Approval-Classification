@@ -167,11 +167,17 @@ def main(training_data, test_data, model_from, figure_to, table_to, seed):
     plt.close()
 
     # Confusion matrix
-    ConfusionMatrixDisplay.from_predictions(
+    confusion_matrix_display = ConfusionMatrixDisplay.from_predictions(
         y_test,
         test_pred,
         display_labels=["Rejected", "Approved"],
     )
+
+    pd.DataFrame(
+        confusion_matrix_display.confusion_matrix,
+        index=["Rejected", "Approved"],
+        columns=["Rejected", "Approved"],
+    ).to_csv(os.path.join(table_to, "confusion_matrix.csv"))
 
     plt.title("Confusion matrix – logistic regression (test set)")
     plt.tight_layout()
