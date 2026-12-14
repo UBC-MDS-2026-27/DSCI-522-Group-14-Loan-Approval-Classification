@@ -175,7 +175,6 @@ train_schema = pa.DataFrameSchema(
 )
 
 
-
 @click.command()
 @click.option(
     "--raw-data",
